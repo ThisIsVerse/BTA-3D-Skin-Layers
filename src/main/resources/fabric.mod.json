@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "bta3dskinlayers",
+	"version": "${version}",
+	"name": "BTA 3D Skin Layers",
+	"description": "Renders player skin overlay pixels with real depth.",
+	"authors": [
+		"Verse",
+		"tr7zw"
+	],
+	"contact": {
+		"homepage": "https://github.com/ThisIsVerse/BTA-3D-Skin-Layers",
+		"sources": "https://github.com/ThisIsVerse/BTA-3D-Skin-Layers"
+	},
+	"icon": "icon.png",
+	"license": "LicenseRef-tr7zw-Protective-License",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.verse.bta3dskinlayers.Bta3dSkinLayers"
+		]
+	},
+	"mixins": [
+		"bta3dskinlayers.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${fabricloader}",
+		"minecraft": "*",
+		"java": ">=${java}"
+	},
+	"suggests": {
+		"modmenu": ">=${modmenu}"
+	}
+}

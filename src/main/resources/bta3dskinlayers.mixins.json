@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.verse.bta3dskinlayers.mixin",
+  "compatibilityLevel": "JAVA_${java}",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "MobRendererBipedArmoredMixin",
+    "MobRendererPlayerMixin"
+  ]
+}
