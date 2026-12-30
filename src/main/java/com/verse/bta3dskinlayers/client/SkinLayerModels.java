@@ -18,8 +18,35 @@ public final class SkinLayerModels {
 
 	public static final StaticEntityModel STEVE = build(false);
 	public static final StaticEntityModel ALEX = build(true);
+	public static final StaticEntityModel STEVE_ARM = buildArm(false);
+	public static final StaticEntityModel ALEX_ARM = buildArm(true);
 
 	private SkinLayerModels() {
+	}
+
+	private static StaticEntityModel buildArm(boolean slim) {
+		EntityGeometryMojangData.Builder model = new EntityGeometryMojangData.Builder(3, 3)
+			.setTextureSize(64, 64)
+			.setVisualBoundsOffset(0, 1.5, 0);
+
+		if (slim) {
+			Bone.Builder rightArm = new Bone.Builder("rightArm").setPivot(-5, 22, 0);
+			addBoxPixels(rightArm, -7, 12, -2, 3, 12, 4, new Uv(44, 36), new Uv(51, 36), new Uv(40, 36), new Uv(47, 36), new Uv(44, 32), new Uv(47, 32));
+			model.addBone(rightArm);
+			Bone.Builder leftArm = new Bone.Builder("leftArm").setPivot(5, 22, 0);
+			addBoxPixels(leftArm, 4, 12, -2, 3, 12, 4, new Uv(52, 52), new Uv(59, 52), new Uv(48, 52), new Uv(55, 52), new Uv(52, 48), new Uv(55, 48));
+			model.addBone(leftArm);
+		} else {
+			Bone.Builder rightArm = new Bone.Builder("rightArm").setPivot(-5, 22, 0);
+			addBoxPixels(rightArm, -8, 12, -2, 4, 12, 4, new Uv(44, 36), new Uv(52, 36), new Uv(40, 36), new Uv(48, 36), new Uv(44, 32), new Uv(48, 32));
+			model.addBone(rightArm);
+			Bone.Builder leftArm = new Bone.Builder("leftArm").setPivot(5, 22, 0);
+			addBoxPixels(leftArm, 4, 12, -2, 4, 12, 4, new Uv(52, 52), new Uv(60, 52), new Uv(48, 52), new Uv(56, 52), new Uv(52, 48), new Uv(56, 48));
+			model.addBone(leftArm);
+		}
+
+		StaticEntityModel built = model.build(slim ? "geometry.bta3dskinlayers.alex.arm" : "geometry.bta3dskinlayers.steve.arm").asModel(0);
+		return new CutoutModel(built);
 	}
 
 	private static StaticEntityModel build(boolean slim) {
@@ -68,7 +95,7 @@ public final class SkinLayerModels {
 			.setTextureSize(64, 64)
 			.setVisualBoundsOffset(0, 0.25, 0);
 		Bone.Builder head = new Bone.Builder("head").setPivot(0, 0, 0);
-		addBoxPixels(head, -4, 0, -4, 8, 8, 8, new Uv(40, 8), new Uv(56, 8), new Uv(32, 8), new Uv(48, 8), new Uv(40, 0), new Uv(48, 0), skin);
+		addBoxPixels(head, -4, 0, -4, 8, 8, 8, new Uv(8, 8), new Uv(24, 8), new Uv(0, 8), new Uv(16, 8), new Uv(8, 0), new Uv(16, 0), skin);
 		model.addBone(head);
 		return new CutoutModel(model.build("geometry.bta3dskinlayers.skull").asModel(0));
 	}

@@ -6,11 +6,20 @@ import net.minecraft.client.render.texture.TextureDownloaded;
 import net.minecraft.client.render.renderer.GLRenderer;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 
-import java.util.HashMap;
+import java.awt.image.BufferedImage;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public final class SkullLayerRenderer {
-	private static final Map<String, StaticEntityModel> MODELS = new HashMap<>();
+	private static final int MAX_MODELS = 64;
+	private static final Map<String, CachedModel> MODELS = new LinkedHashMap<>(16, 0.75F, true) {
+		@Override
+		protected boolean removeEldestEntry(Map.Entry<String, CachedModel> eldest) {
+			if (size() <= MAX_MODELS) return false;
+			eldest.getValue().model().delete();
+			return true;
+		}
+	};
 
 	private SkullLayerRenderer() {
 	}
@@ -20,7 +29,18 @@ public final class SkullLayerRenderer {
 		String key = skinUrl.replace("http://", "https://");
 		TextureDownloaded texture = Minecraft.getMinecraft().textureManager.downloadedTextures.get(key);
 		if (texture == null || texture.image == null) return false;
-		StaticEntityModel model = MODELS.computeIfAbsent(key, ignored -> SkinLayerModels.buildSkull(texture.image));
+		BufferedImage image = texture.image;
+		CachedModel cached = MODELS.get(key);
+		if (cached != null && cached.image() != image) {
+			MODELS.remove(key);
+			cached.model().delete();
+			cached = null;
+		}
+		if (cached == null) {
+			cached = new CachedModel(image, SkinLayerModels.buildSkull(image));
+			MODELS.put(key, cached);
+		}
+		StaticEntityModel model = cached.model();
 		GLRenderer.pushFrame();
 		try {
 			GLRenderer.modelM4f().scale(1.0F / 16.0F);
@@ -29,5 +49,8 @@ public final class SkullLayerRenderer {
 			GLRenderer.popFrame();
 		}
 		return true;
+	}
+
+	private record CachedModel(BufferedImage image, StaticEntityModel model) {
 	}
 }
